@@ -1,0 +1,6 @@
+start_level: 1
+player:
+  health: 100
+  inventory: [sword, shield, potion]
+game_settings:
+  initial_level: 1
