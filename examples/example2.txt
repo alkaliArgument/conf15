@@ -1,0 +1,11 @@
+def start_level = 1
+
+begin
+  player := begin
+    health := 100
+    inventory := [ "sword" "shield" "potion" ]
+  end
+  game_settings := begin
+    initial_level := ! (start_level)
+  end
+end

@@ -1,0 +1,12 @@
+def node_version = "18.0.0"
+
+begin
+  pipeline := begin
+    name := "deployment"
+    triggers := [ "push" "manual" ]
+  end
+  environment := begin
+    nodejs := ! (node_version)
+    os := "ubuntu-latest"
+  end
+end
