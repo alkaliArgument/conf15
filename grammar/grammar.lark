@@ -1,0 +1,24 @@
+start: (const_def | dict)*
+
+const_def: "def" CNAME "=" value
+dict: "begin" pair* "end"
+pair: CNAME ":=" value
+
+value: dict
+     | array
+     | const_ref
+     | number
+     | string
+
+array: "[" value* "]"
+const_ref: "!" "(" CNAME ")"
+
+number: SIGNED_NUMBER
+string: ESCAPED_STRING
+
+%import common.CNAME
+%import common.SIGNED_NUMBER
+%import common.ESCAPED_STRING
+%import common.WS
+%ignore WS
+%ignore /#[^\n]*/
