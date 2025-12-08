@@ -1,0 +1,15 @@
+def max_users = 100
+def timeout = 30
+
+begin
+  server := begin
+    host := "localhost"
+    port := 8080
+  end
+  features := [ "logging" "auth" "caching" "compression" ]
+  limits := begin
+    max_connections := ! (max_users)
+    request_timeout := ! (timeout)
+    upload_limit := 10485760
+  end
+end
